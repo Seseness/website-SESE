@@ -1,3 +1,4 @@
+import { PRODUCT_SEO } from '../data/product-seo.js';
 // Auto-extracted from product.html/nl/fr - one exported function per language variant, selected by the caller.
 
 const ROUTINE_STEPS = [
@@ -28,11 +29,10 @@ const TRUSTPILOT_URL = 'https://www.trustpilot.com/review/YOUR_STORE.myshopify.c
 
 export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www.sese.be') {
   const p = PRODUCTS[key];
-  if (!p) return null;
+  if (!Object.hasOwn(PRODUCTS, key) || !p) return null;
 
   const prefix = lang === 'en' ? '' : '/' + lang;
-  const title = `${p.name} | SESE`;
-  const metaDescription = p.tagline;
+  const [title, metaDescription] = PRODUCT_SEO[lang]?.[key] ?? [`${p.name} | SESE`, p.tagline];
   const canonicalUrl = baseUrl + prefix + '/product.html?p=' + key;
   const hreflangLinks = [
     { hreflang: 'en', href: baseUrl + '/product.html?p=' + key },
@@ -46,8 +46,8 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    description: p.tagline,
-    image: ldImage,
+    description: metaDescription,
+    image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
     brand: { '@type': 'Brand', name: 'SESE' },
     offers: {
       '@type': 'Offer',
@@ -294,11 +294,10 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
 
 export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www.sese.be') {
   const p = PRODUCTS[key];
-  if (!p) return null;
+  if (!Object.hasOwn(PRODUCTS, key) || !p) return null;
 
   const prefix = lang === 'en' ? '' : '/' + lang;
-  const title = `${p.name} | SESE`;
-  const metaDescription = p.tagline;
+  const [title, metaDescription] = PRODUCT_SEO[lang]?.[key] ?? [`${p.name} | SESE`, p.tagline];
   const canonicalUrl = baseUrl + prefix + '/product.html?p=' + key;
   const hreflangLinks = [
     { hreflang: 'en', href: baseUrl + '/product.html?p=' + key },
@@ -312,8 +311,8 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    description: p.tagline,
-    image: ldImage,
+    description: metaDescription,
+    image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
     brand: { '@type': 'Brand', name: 'SESE' },
     offers: {
       '@type': 'Offer',
@@ -560,11 +559,10 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
 
 export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www.sese.be') {
   const p = PRODUCTS[key];
-  if (!p) return null;
+  if (!Object.hasOwn(PRODUCTS, key) || !p) return null;
 
   const prefix = lang === 'en' ? '' : '/' + lang;
-  const title = `${p.name} | SESE`;
-  const metaDescription = p.tagline;
+  const [title, metaDescription] = PRODUCT_SEO[lang]?.[key] ?? [`${p.name} | SESE`, p.tagline];
   const canonicalUrl = baseUrl + prefix + '/product.html?p=' + key;
   const hreflangLinks = [
     { hreflang: 'en', href: baseUrl + '/product.html?p=' + key },
@@ -578,8 +576,8 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    description: p.tagline,
-    image: ldImage,
+    description: metaDescription,
+    image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
     brand: { '@type': 'Brand', name: 'SESE' },
     offers: {
       '@type': 'Offer',

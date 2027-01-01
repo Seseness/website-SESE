@@ -70,12 +70,12 @@ function splice(shell, view) {
 
 export default async function handler(req, res) {
   const lang = ['en', 'nl', 'fr'].includes(req.query.lang) ? req.query.lang : 'en';
-  const key = req.query.p || '';
+  const key = typeof req.query.p === 'string' ? req.query.p : '';
 
   const shellPath = path.join(process.cwd(), SHELL_PATH[lang]);
   const shell = fs.readFileSync(shellPath, 'utf-8');
 
-  const product = PRODUCTS[lang][key];
+  const product = Object.hasOwn(PRODUCTS[lang], key) ? PRODUCTS[lang][key] : null;
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
 
@@ -85,7 +85,8 @@ export default async function handler(req, res) {
   }
 
   const view = renderProductView(lang, PRODUCTS[lang], key);
-  const html = splice(shell, view);
+  // Language links must preserve the product without waiting for JavaScript.
+  const html = splice(shell, view).replace(/(<a\b[^>]*\bhref="(?:\.\.\/|nl\/|fr\/|\.\.\/nl\/|\.\.\/fr\/)?product\.html)(")/g, `$1?p=${encodeURIComponent(key)}$2`);
 
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
   return res.status(200).send(html);
