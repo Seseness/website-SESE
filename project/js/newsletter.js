@@ -1,72 +1,56 @@
-// Newsletter subscription via Shopify Storefront API
-const NEWSLETTER_CONFIG = {
-  domain:         'sese-8214.myshopify.com',
-  apiVersion:     '2024-01',
-  storefrontToken: '67d78b4861b9bc1f40b5a231dedfb7df',
-};
-
-const NL_MSG = (function(){ const l=(location.pathname.match(/^\/(nl|fr)\//)||[])[1]||'en'; return {en:{sending:'Sending…',ok:'Subscribed ✓',retry:'Try again'},nl:{sending:'Bezig…',ok:'Ingeschreven ✓',retry:'Probeer opnieuw'},fr:{sending:'Envoi…',ok:'Inscription confirmée ✓',retry:'Réessayer'}}[l]; })();
+// Newsletter subscription via dedicated same-origin Vercel endpoint.
+// No API token, generated password or customer record in browser code.
+const NL_MSG = (function() {
+  const lang = (location.pathname.match(/^\/(nl|fr)\//) || [])[1] || 'en';
+  return {
+    en: { sending: 'Sending…', ok: 'Subscribed ✓', retry: 'Try again', error: 'We could not confirm your subscription. Please try again or contact info@sese.be.' },
+    nl: { sending: 'Bezig…', ok: 'Ingeschreven ✓', retry: 'Probeer opnieuw', error: 'We konden je inschrijving niet bevestigen. Probeer opnieuw of contacteer info@sese.be.' },
+    fr: { sending: 'Envoi…', ok: 'Inscription confirmée ✓', retry: 'Réessayer', error: 'Nous n’avons pas pu confirmer votre inscription. Réessayez ou contactez info@sese.be.' }
+  }[lang];
+})();
 
 async function handleNewsletterSubmit(event) {
   event.preventDefault();
-
-  const form    = event.currentTarget;
-  const input   = form.querySelector('input[type="email"]');
-  const button  = form.querySelector('button');
-  const email   = input.value.trim();
-
-  if (!email) return;
-
+  const form = event.currentTarget;
+  const input = form.querySelector('input[type="email"]');
+  const button = form.querySelector('button');
+  if (!input || !button || button.disabled) return;
+  const email = input.value.trim();
+  if (!email || !input.checkValidity()) return;
+  let status = form.nextElementSibling;
+  if (!status || !status.classList.contains('sese-newsletter-status')) {
+    status = document.createElement('p');
+    status.className = 'sese-newsletter-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    status.style.cssText = 'font-size:0.875rem;line-height:1.5;margin:0.5rem 0 0;color:inherit;';
+    status.hidden = true;
+    form.insertAdjacentElement('afterend', status);
+  }
+  status.hidden = true;
+  status.textContent = '';
   button.textContent = NL_MSG.sending;
-  button.disabled    = true;
-  input.disabled     = true;
-
+  button.disabled = true;
+  input.disabled = true;
   try {
-    const endpoint = `https://${NEWSLETTER_CONFIG.domain}/api/${NEWSLETTER_CONFIG.apiVersion}/graphql.json`;
-
-    const mutation = `
-      mutation customerCreate($input: CustomerCreateInput!) {
-        customerCreate(input: $input) {
-          customer { id }
-          customerUserErrors { code message }
-        }
-      }
-    `;
-
-    const password = Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) + '!A1';
-
-    const res  = await fetch(endpoint, {
+    const response = await fetch('/api/newsletter', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Shopify-Storefront-Access-Token': NEWSLETTER_CONFIG.storefrontToken,
-      },
-      body: JSON.stringify({
-        query: mutation,
-        variables: { input: { email, acceptsMarketing: true, password } },
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+      signal: AbortSignal.timeout(12000),
     });
-
-    const json   = await res.json();
-    const errors = json?.data?.customerCreate?.customerUserErrors ?? [];
-
-    // TAKEN = email already exists → already subscribed, treat as success
-    const alreadyExists = errors.some(e => e.code === 'TAKEN');
-
-    if (errors.length === 0 || alreadyExists) {
-      input.value        = '';
-      button.textContent = NL_MSG.ok;
-      button.style.color = '#4E7A4E';
-    } else {
-      button.textContent = NL_MSG.retry;
-      button.disabled    = false;
-      input.disabled     = false;
-      console.error('Newsletter error:', errors);
-    }
-  } catch (err) {
+    const data = await response.json();
+    if (!response.ok || data?.ok !== true) throw new Error('Unconfirmed subscription');
+    input.value = '';
+    button.textContent = NL_MSG.ok;
+    button.style.color = '#4E7A4E';
+    status.textContent = NL_MSG.ok;
+    status.hidden = false;
+  } catch {
     button.textContent = NL_MSG.retry;
-    button.disabled    = false;
-    input.disabled     = false;
-    console.error('Newsletter fetch error:', err);
+    button.disabled = false;
+    input.disabled = false;
+    status.textContent = NL_MSG.error;
+    status.hidden = false;
   }
 }
