@@ -48,5 +48,34 @@
       "source": "/fr/bundle-contents.html",
       "destination": "/api/render-bundle?lang=fr"
     }
+  ],
+  "headers": [
+    {
+      "source": "/cart.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/nl/cart.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/fr/cart.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    }
   ]
 }
