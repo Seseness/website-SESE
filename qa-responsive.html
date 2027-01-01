@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>SESE responsive QA (preview only)</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f6;color:#20242a;font:14px/1.5 system-ui,sans-serif}
+header{padding:10px 16px;background:white;border-bottom:1px solid #d5d9de;position:sticky;top:0;z-index:4}
+header h1{font-size:16px;margin:0 0 6px}label,button,select{margin-right:8px}button,select{font:inherit;padding:5px 8px}input{font:inherit;padding:5px}
+#stage{padding:12px;overflow:auto;min-height:880px}#stage iframe{display:block;border:0;background:white;box-shadow:0 0 0 1px #b4bcc7;margin:4px auto;max-width:none}
+#results{margin:10px 16px;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;background:white;font:12px/1.4 monospace}
+#progress{font-size:13px;font-weight:600}#pool{position:absolute;left:0;top:95px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;pointer-events:none;visibility:hidden}
+#pool iframe{border:0}
+</style></head>
+<body><header><h1>SESE: responsive QA preview</h1>
+<label>Page <select id="page"><option value="/nl/index.html">NL homepage</option><option value="/index.html">EN homepage</option><option value="/fr/index.html">FR homepage</option><option value="/nl/collection.html">NL collection</option><option value="/nl/cart.html">NL cart</option><option value="/nl/shipping.html">NL shipping</option><option value="/nl/returns.html">NL returns</option></select></label>
+<label>Viewport <select id="width"><option value="390">390 × 844</option><option value="320">320 × 844</option><option value="430">430 × 844</option><option value="768">768 × 900</option><option value="1280">1280 × 900</option></select></label>
+<button id="go">Open page</button><button id="inspect">Inspect current page</button><button id="matrix">Run sitemap 390 + 1280</button><button id="stop" disabled>Stop matrix</button>
+<span id="progress" role="status">Ready</span></header>
+<div id="stage"><iframe id="preview" title="Responsive SESE page" width="390" height="844" src="/nl/index.html"></iframe></div>
+<pre id="results" aria-label="QA results"></pre><div id="pool" aria-hidden="true"></div>
+<script>
+(()=>{'use strict';
+const q=s=>document.querySelector(s), frame=q('#preview'), pg=q('#page'), w=q('#width'), result=q('#results'), progress=q('#progress'), pool=q('#pool');
+let routes=[], stopped=false; const findings=[];
+function safeRoute(raw){try{const u=new URL(raw,location.origin);if(!['www.sese.be','sese.be',location.hostname].includes(u.hostname))return null;if(!/^\/(?:[a-zA-Z0-9._/-]*)(?:[a-zA-Z0-9._/-]*)$/.test(u.pathname))return null;if(u.pathname.includes('..'))return null;return u.pathname+u.search;}catch{return null;}}
+function paint(f,width){f.width=Number(width);f.height=Number(width)<500?844:900;}
+function frameStats(f, route, width){
+ const d=f.contentDocument, win=f.contentWindow; if(!d||!d.body)throw Error('Document unavailable');
+ const html=d.documentElement;const directText=[...d.querySelectorAll('body *')].filter(e=>{
+  if(e.closest('script,style,svg,[aria-hidden="true"],template'))return false;
+  const r=e.getBoundingClientRect();const c=win.getComputedStyle(e);
+  return r.width>0&&r.height>0&&c.visibility!=='hidden'&&c.display!=='none'&&c.opacity!=='0'&&[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
+ });
+ const fonts={};const examples={};for(const e of directText){const c=win.getComputedStyle(e);const family=c.fontFamily.split(',')[0].replace(/["']/g,'').trim();fonts[family]=(fonts[family]||0)+1;if(family.toLowerCase()!=='todes'&&-1!==['a','button','label','input','span','p','h1','h2','h3','h4','li','small','div'].indexOf(e.localName)&&!(family in examples))examples[family]=(e.innerText||e.textContent||'').trim().slice(0,55);}
+ const h1=d.querySelector('h1'), font=h1?win.getComputedStyle(h1).fontFamily:'';
+ return {route,width,actualWidth:html.clientWidth,scrollWidth:html.scrollWidth,overflow:Math.max(0,html.scrollWidth-html.clientWidth),lang:html.lang,h1:!!h1,title:h1?.innerText?.slice(0,70),h1Font:font,fonts,examples,newsletterLink:!!d.querySelector('a.sese-newsletter-route'),images:[...d.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getAttribute('src')&&!i.getAttribute('src').startsWith('data:')).length,fontLoaded:d.fonts?.check('300 16px Todes')??null};
+}
+async function settle(f){try{await Promise.race([f.contentDocument.fonts.ready,new Promise(r=>setTimeout(r,1600))]);}catch{}await new Promise(r=>setTimeout(r,100))}
+function open(){paint(frame,w.value);frame.src=safeRoute(pg.value)||'/';progress.textContent='Loading selected page';}
+q('#go').onclick=open;w.onchange=()=>{paint(frame,w.value);progress.textContent='Viewport updated';};
+frame.addEventListener('load',()=>{progress.textContent='Selected page loaded';});
+q('#inspect').onclick=async()=>{await settle(frame);try{const row=frameStats(frame,pg.value,+w.value);result.textContent=JSON.stringify(row,null,2);progress.textContent='Current page checked';}catch(e){result.textContent=String(e);}};
+async function readRoutes(){try{const xml=new DOMParser().parseFromString(await (await fetch('/sitemap.xml')).text(),'application/xml');routes=[...new Set([...xml.getElementsByTagNameNS('*','loc')].map(e=>safeRoute(e.textContent)).filter(Boolean).concat(['/cart.html','/nl/cart.html','/fr/cart.html']))];}catch{routes=[...pg.options].map(e=>e.value)}for(const r of routes){if(![...pg.options].some(o=>o.value===r)){const opt=document.createElement('option');opt.value=r;opt.textContent=r;pg.append(opt)}}progress.textContent=routes.length+' pages available';}
+function load(f,route,width){return new Promise(async resolve=>{let done=false;const finish=async(loaded)=>{if(done)return;done=true;clearTimeout(timer);f.onload=null;if(!loaded){resolve({route,width,error:'load timeout'});return}try{await settle(f);resolve(frameStats(f,route,width))}catch(e){resolve({route,width,error:String(e).slice(0,120)})}};paint(f,width);const timer=setTimeout(()=>finish(false),14000);f.onload=()=>finish(true);f.src=route;});}
+q('#matrix').onclick=async()=>{stopped=false;q('#matrix').disabled=true;q('#stop').disabled=false;result.textContent='';findings.length=0;let jobs=routes.flatMap(route=>[390,1280].map(width=>({route,width})));let n=0,done=0;async function worker(){let f=document.createElement('iframe');f.title='QA test frame';pool.append(f);for(;;){if(stopped||n>=jobs.length)break;const {route,width}=jobs[n++];let r=await load(f,route,width);findings.push(r);done++;progress.textContent=done+'/'+jobs.length+' matrix checks';result.textContent=JSON.stringify({done,total:jobs.length,errors:findings.filter(x=>x.error),overflows:findings.filter(x=>x.overflow>1),nonBrandFonts:findings.filter(x=>Object.keys(x.examples||{}).length).map(({route,width,examples})=>({route,width,examples})),missingH1:findings.filter(x=>!x.h1).map(x=>[x.route,x.width]),failedFonts:findings.filter(x=>x.fontLoaded===false).map(x=>[x.route,x.width])},null,2); }f.remove();}
+await Promise.all([worker(),worker(),worker()]);q('#matrix').disabled=false;q('#stop').disabled=true;progress.textContent=(stopped?'Stopped: ':'Completed: ')+done+'/'+jobs.length+' matrix checks';};
+q('#stop').onclick=()=>{stopped=true;};
+readRoutes();
+})();
+</script></body></html>
