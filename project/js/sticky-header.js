@@ -23,7 +23,7 @@
       font-synthesis: style;
     }
     @media (max-width: 360px) {
-      nav .wordmark { white-space: nowrap; flex-shrink: 0; font-size: 16px !important; letter-spacing: .12em !important; }
+       .wordmark { white-space: nowrap !important; flex-shrink: 0 !important; font-size: 16px !important; letter-spacing: .12em !important; }
     }
   `;
   document.head.appendChild(style);
