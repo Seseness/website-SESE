@@ -1,11 +1,18 @@
 // Auto-extracted from blog-post.html/nl/fr - one exported function per language variant, selected by the caller.
+import { POSTS } from '../data/posts.js';
+
+function hasPublishedTranslations(id) {
+  return ['en', 'nl', 'fr'].every(lang =>
+    POSTS[lang].some(p => p.id === id && p.published && new Date(p.date) <= new Date())
+  );
+}
 
 export function renderPostView_en(post, allPosts, lang, baseUrl = 'https://www.sese.be') {
   const prefix = lang === 'en' ? '' : '/' + lang;
   const title = post.title + ' | SESE';
   const metaDescription = post.excerpt;
   const canonicalUrl = baseUrl + prefix + '/blog-post.html?p=' + post.id;
-  const hreflangLinks = [1,2,3,4].includes(post.id) ? [
+  const hreflangLinks = hasPublishedTranslations(post.id) ? [
     { hreflang: 'en', href: baseUrl + '/blog-post.html?p=' + post.id },
     { hreflang: 'nl', href: baseUrl + '/nl/blog-post.html?p=' + post.id },
     { hreflang: 'fr', href: baseUrl + '/fr/blog-post.html?p=' + post.id },
@@ -40,7 +47,7 @@ export function renderPostView_en(post, allPosts, lang, baseUrl = 'https://www.s
 
 function getRelatedPosts(allPosts, currentId) {
   return allPosts
-    .filter(p => p.published && p.id !== currentId)
+    .filter(p => p.published && new Date(p.date) <= new Date() && p.id !== currentId)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
@@ -116,7 +123,7 @@ export function renderPostView_nl(post, allPosts, lang, baseUrl = 'https://www.s
   const title = post.title + ' | SESE';
   const metaDescription = post.excerpt;
   const canonicalUrl = baseUrl + prefix + '/blog-post.html?p=' + post.id;
-  const hreflangLinks = [1,2,3,4].includes(post.id) ? [
+  const hreflangLinks = hasPublishedTranslations(post.id) ? [
     { hreflang: 'en', href: baseUrl + '/blog-post.html?p=' + post.id },
     { hreflang: 'nl', href: baseUrl + '/nl/blog-post.html?p=' + post.id },
     { hreflang: 'fr', href: baseUrl + '/fr/blog-post.html?p=' + post.id },
@@ -151,7 +158,7 @@ export function renderPostView_nl(post, allPosts, lang, baseUrl = 'https://www.s
 
 function getRelatedPosts(allPosts, currentId) {
   return allPosts
-    .filter(p => p.published && p.id !== currentId)
+    .filter(p => p.published && new Date(p.date) <= new Date() && p.id !== currentId)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
@@ -234,7 +241,7 @@ export function renderPostView_fr(post, allPosts, lang, baseUrl = 'https://www.s
   const title = post.title + ' | SESE';
   const metaDescription = post.excerpt;
   const canonicalUrl = baseUrl + prefix + '/blog-post.html?p=' + post.id;
-  const hreflangLinks = [1,2,3,4].includes(post.id) ? [
+  const hreflangLinks = hasPublishedTranslations(post.id) ? [
     { hreflang: 'en', href: baseUrl + '/blog-post.html?p=' + post.id },
     { hreflang: 'nl', href: baseUrl + '/nl/blog-post.html?p=' + post.id },
     { hreflang: 'fr', href: baseUrl + '/fr/blog-post.html?p=' + post.id },
@@ -269,7 +276,7 @@ export function renderPostView_fr(post, allPosts, lang, baseUrl = 'https://www.s
 
 function getRelatedPosts(allPosts, currentId) {
   return allPosts
-    .filter(p => p.published && p.id !== currentId)
+    .filter(p => p.published && new Date(p.date) <= new Date() && p.id !== currentId)
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 

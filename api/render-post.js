@@ -83,13 +83,21 @@ function splice(shell, view) {
 
 export default async function handler(req, res) {
   const lang = ['en', 'nl', 'fr'].includes(req.query.lang) ? req.query.lang : 'en';
-  const id = parseInt(req.query.p, 10);
+  const id = /^\d+$/.test(req.query.p || '') ? Number(req.query.p) : NaN;
 
   const shellPath = path.join(process.cwd(), SHELL_PATH[lang]);
   const shell = fs.readFileSync(shellPath, 'utf-8');
 
   const langPosts = POSTS[lang];
-  const post = langPosts.find(p => p.id === id) || langPosts.find(p => p.id === 1);
+  const post = langPosts.find(p => p.id === id && p.published && new Date(p.date) <= new Date());
+  if (!post) {
+    const message = {en: 'Article not found', nl: 'Artikel niet gevonden', fr: 'Article introuvable'}[lang];
+    const label = {en: 'Back to the journal', nl: 'Terug naar de blog', fr: 'Retour au journal'}[lang];
+    const prefix = lang === 'en' ? '' : '/' + lang;
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('X-Robots-Tag', 'noindex');
+    return res.status(404).send(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${message} | SESE</title></head><body style="font-family:Georgia,serif;background:#f8f6f2;color:#29241f;max-width:40rem;margin:10vh auto;padding:2rem"><h1>${message}</h1><p><a href="${prefix}/blog.html">${label}</a></p></body></html>`);
+  }
 
   const view = renderPostView(lang, post, langPosts);
   const html = splice(shell, view);
