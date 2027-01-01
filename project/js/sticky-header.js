@@ -22,6 +22,9 @@
       font-weight: 300 !important;
       font-synthesis: style;
     }
+    @media (max-width: 360px) {
+      nav .wordmark { white-space: nowrap; flex-shrink: 0; font-size: 16px !important; letter-spacing: .12em !important; }
+    }
   `;
   document.head.appendChild(style);
   function updateCopyright() {
