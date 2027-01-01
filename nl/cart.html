@@ -347,7 +347,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
 
   <!-- Announcement -->
   <div class="announce">
-    <span>Gratis verzending vanaf €100</span>
+    <span>EU-verzending met tracking</span>
     <span class="dot">·</span>
     <span>De meeste producten COSMOS Natuurlijk Gecertificeerd</span>
     <span class="dot">·</span>
@@ -559,10 +559,7 @@ function renderWinkelwagen() {
   const productSub = SESECart.subtotal();
   const grandTotal = bundleSub + productSub;
 
-  const multipleCheckouts = bundles.length > 1 || (bundles.length > 0 && cart.items.length > 0);
-  const checkoutNote = multipleCheckouts
-    ? `<div class="summary-note">Je bestelling bevat meerdere afrekenrondes. Elke routine en je producten worden apart afgerekend.</div>`
-    : `<div class="summary-note">Verzendkosten worden berekend bij het afrekenen.</div>`;
+  const checkoutNote = `<div class="summary-note">Verzendkosten en eventuele kortingen worden bevestigd bij het afrekenen.</div>`;
 
   wrap.innerHTML = `
     <div>
@@ -576,7 +573,7 @@ function renderWinkelwagen() {
       <div class="summary-title">Besteloverzicht</div>
       <div class="summary-row"><span>Subtotaal</span><span>€${grandTotal.toFixed(2)}</span></div>
       <div class="summary-row"><span>Verzending</span><span style="font-size:11px;color:var(--ink-3);">Berekend in de volgende stap</span></div>
-      <div class="summary-row total"><span>Totaal</span><span>€${grandTotal.toFixed(2)}</span></div>
+      <div class="summary-row total"><span>Geschat totaal zonder verzending</span><span>€${grandTotal.toFixed(2)}</span></div>
       ${checkoutNote}
       <button class="btn-checkout" onclick="proceedToCheckout()">Afrekenen →</button>
       <button class="btn-continue" onclick="window.location.href='collection.html'">Verder winkelen</button>
@@ -600,7 +597,6 @@ function proceedToCheckout() {
   });
   if (!Object.keys(variantMap).length) return;
   const lineItems = Object.entries(variantMap).map(([vid, qty]) => `${vid}:${qty}`).join(',');
-  localStorage.removeItem('sese_bundle_cart');
   // Bundle price = bundle discount code (only sent when a full bundle is checked out),
   // plus the newsletter/flyer code if the visitor has one saved.
   const codes = [];
@@ -609,9 +605,10 @@ function proceedToCheckout() {
     if (b && b.discountCode && !codes.includes(b.discountCode)) codes.push(b.discountCode);
   });
   const discountCode = localStorage.getItem('sese_discount_code');
-  if (discountCode) { localStorage.removeItem('sese_discount_code'); if (!codes.includes(discountCode)) codes.push(discountCode); }
-  const discountParam = codes.length ? `?discount=${codes.map(encodeURIComponent).join(',')}` : '';
-  window.location.href = `https://checkout.sese.be/cart/${lineItems}${discountParam}`;
+  if (discountCode && !codes.includes(discountCode)) codes.push(discountCode);
+  const params = new URLSearchParams({ locale: 'nl' });
+  if (codes.length) params.set('discount', codes.join(','));
+  window.location.href = `https://checkout.sese.be/cart/${lineItems}?${params}`;
 }
 
 function changeBundleQty(bundleKey, delta) {
@@ -628,12 +625,6 @@ function changeBundleQty(bundleKey, delta) {
   renderWinkelwagen();
 }
 
-function checkoutBundle(bundleKey) {
-  const b = BUNDLE_CART_DATA[bundleKey];
-  if (!b) return;
-  removeBundleFromCart(bundleKey);
-  window.location.href = b.checkoutUrl;
-}
 
 function changeQty(key, delta) {
   const cart = SESECart.get();

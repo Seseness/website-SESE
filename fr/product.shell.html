@@ -538,7 +538,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
 <div id="toast"></div>
 
 <div class="announce">
-    <span>Livraison gratuite dès €100</span>
+    <span>Livraison suivie dans l’UE</span>
     <span class="dot">·</span>
     <span>100 % vegan · La plupart des produits certifiés COSMOS Natural</span>
   </div>
@@ -684,15 +684,15 @@ function bindEvents(key, p) {
     const btn = document.getElementById('add-cart-btn');
     const variantId = SHOPIFY.variants[key];
     if (!isConfigured() || !variantId || variantId.includes('REPLACE_ME')) {
-      showToast('Configure Boutiqueify variant IDs to enable checkout.');
+      showToast('Le paiement est temporairement indisponible. Réessayez ou contactez info@sese.be.');
       return;
     }
-    SESECart.add(key, qty); showToast('Added to cart.'); btn.classList.add('added'); btn.querySelector('.right').textContent = 'Added ✓'; setTimeout(() => { btn.classList.remove('added'); btn.querySelector('.right').textContent = '→'; }, 2000);
+    SESECart.add(key, qty); showToast('Ajouté au panier.'); btn.classList.add('added'); btn.querySelector('.right').textContent = 'Ajouté ✓'; setTimeout(() => { btn.classList.remove('added'); btn.querySelector('.right').textContent = '→'; }, 2000);
   });
 
   // cart button in nav
   document.getElementById('cart-btn').addEventListener('click', () => {
-    if (!isConfigured()) { showToast('Configure Boutiqueify to enable checkout.'); return; }
+    if (!isConfigured()) { showToast('Le paiement est temporairement indisponible. Réessayez ou contactez info@sese.be.'); return; }
     window.location.href = 'cart.html';
   });
 
@@ -704,10 +704,10 @@ function bindEvents(key, p) {
       const pid = btn.dataset.product;
       const variantId = SHOPIFY.variants[pid];
       if (!isConfigured() || !variantId || variantId.includes('REPLACE_ME')) {
-        showToast('Configure Boutiqueify to enable checkout.');
+        showToast('Le paiement est temporairement indisponible. Réessayez ou contactez info@sese.be.');
         return;
       }
-      SESECart.add(pid); showToast('Added to cart.');
+      SESECart.add(pid); showToast('Ajouté au panier.');
     });
   });
 }
