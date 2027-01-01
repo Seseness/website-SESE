@@ -2,7 +2,7 @@
 //  SESE Cart - localStorage-based, Shopify checkout
 // =============================================================
 
-const SHOPIFY_DOMAIN = 'sese-8214.myshopify.com';
+const SHOPIFY_DOMAIN = 'checkout.sese.be';
 const CART_KEY = 'sese_cart_v2';
 
 // Capture ?discount=CODE from links (e.g. the welcome-email button) so it
@@ -91,9 +91,10 @@ const SESECart = {
       return p ? `${p.variant}:${i.qty}` : null;
     }).filter(Boolean).join(',');
     const discountCode = localStorage.getItem('sese_discount_code');
-    if (discountCode) localStorage.removeItem('sese_discount_code');
-    const discountParam = discountCode ? `?discount=${encodeURIComponent(discountCode)}` : '';
-    return `https://${SHOPIFY_DOMAIN}/cart/${lineItems}${discountParam}`;
+    const lang = document.documentElement.lang.split('-')[0];
+    const params = new URLSearchParams({ locale: ['nl','fr','en'].includes(lang) ? lang : 'en' });
+    if (discountCode) params.set('discount', discountCode);
+    return `https://${SHOPIFY_DOMAIN}/cart/${lineItems}?${params}`;
   },
   updateBadge() {
     const bundleQty = JSON.parse(localStorage.getItem('sese_bundle_cart') || '[]').reduce((s, b) => s + b.qty, 0);

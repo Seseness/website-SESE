@@ -664,7 +664,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
 
   <!-- Announcement -->
   <div class="announce">
-    <span>Gratis verzending vanaf €100</span>
+    <span>EU-verzending met tracking</span>
     <span class="dot">·</span>
     <span>100% veganistisch · De meeste producten COSMOS Natural gecertificeerd</span>
   </div>
@@ -1113,6 +1113,7 @@ const CAT_MAP = {
 };
 
 function applyFilter(cat) {
+  if (!['', 'bundles', 'cleanse', 'serums', 'moisturize'].includes(cat)) cat = '';
   const cards = document.querySelectorAll('.prod-card');
   const productenSection = document.querySelector('.producten-section');
   const bundlesSection = document.getElementById('bundles');
@@ -1143,6 +1144,7 @@ function applyFilter(cat) {
   document.querySelectorAll('.nav-center a').forEach(a => {
     a.classList.toggle('active', a.getAttribute('href') === navHrefs[cat || '']);
   });
+  syncLanguageFilter(cat);
 }
 
 document.querySelectorAll('.filter-pill').forEach(pill => {
@@ -1167,12 +1169,14 @@ applyFilterFromHash();
 // instead of dropping the visitor back to the default "All Products" view.
 // Deferred to DOMContentLoaded because .nav-drawer-lang is defined later in
 // the HTML, after this script tag, so it doesn't exist yet at this point.
-document.addEventListener('DOMContentLoaded', function() {
-  if (!window.location.hash) return;
-  document.querySelectorAll('.nav-right a[href$="collection.html"], .lang-foot a[href$="collection.html"], .nav-drawer-lang a[href$="collection.html"]').forEach(function(a) {
-    a.setAttribute('href', a.getAttribute('href') + window.location.hash);
+function syncLanguageFilter(cat) {
+  document.querySelectorAll('.nav-right a, .lang-foot a, .nav-drawer-lang a').forEach(function(a) {
+    const href = a.getAttribute('href') || '';
+    const base = href.split('#')[0];
+    if (base.endsWith('collection.html')) a.setAttribute('href', base + (cat ? '#' + cat : ''));
   });
-});
+}
+document.addEventListener('DOMContentLoaded', function() { applyFilterFromHash(); });
 </script>
 <script src="../project/js/sese-cart.js"></script>
 
