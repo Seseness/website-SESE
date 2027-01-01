@@ -61,6 +61,10 @@ export default async function handler(req, res) {
     ? { 'Shopify-Storefront-Private-Token': privateToken }
     : { 'X-Shopify-Storefront-Access-Token': existingToken };
 
+  // Preview-only diagnostics: allowlisted categories, never raw upstream data.
+  const diagnostic = (category) => {
+    if (process.env.VERCEL_ENV === 'preview') console.warn('newsletter:' + category);
+  };
   try {
     const response = await fetch(`https://${STORE}/api/${API_VERSION}/graphql.json`, {
       method: 'POST',
@@ -80,11 +84,20 @@ export default async function handler(req, res) {
       redirect: 'error',
       signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) return reject(502);
+    if (!response.ok) {
+      diagnostic([401, 403, 429].includes(response.status) ? 'upstream_http_' + response.status : 'upstream_http_error');
+      return reject(502);
+    }
     const json = await response.json();
     const result = json?.data?.customerCreate;
     if (json?.errors?.length || !result?.customer?.id ||
         !Array.isArray(result.customerUserErrors) || result.customerUserErrors.length !== 0) {
+      diagnostic(json?.errors?.some(error => ['ACCESS_DENIED', 'FORBIDDEN'].includes(error?.extensions?.code))
+        ? 'access_denied'
+        : json?.errors?.length ? 'graphql_error'
+        : result?.customerUserErrors?.some(error => error?.code === 'TAKEN') ? 'existing_customer'
+        : Array.isArray(result?.customerUserErrors) && result.customerUserErrors.length ? 'customer_rejected'
+        : 'unexpected_result');
       // Never reveal whether an email belongs to an existing customer.
       // In particular TAKEN does not prove marketing consent or subscription.
       return reject(502);
@@ -92,6 +105,7 @@ export default async function handler(req, res) {
     res.status(200).json({ ok: true });
   } catch {
     // No email addresses, generated passwords, tokens or upstream errors in logs.
+    diagnostic('upstream_network_or_parse_error');
     return reject(502);
   }
 }
