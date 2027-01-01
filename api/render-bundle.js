@@ -38,7 +38,39 @@ export default function handler(req, res) {
     ['name', 'twitter:card', 'summary_large_image'], ['name', 'twitter:title', title],
     ['name', 'twitter:description', description], ['name', 'twitter:image', image]
   ].map(([attr, name, value]) => '<meta ' + attr + '="' + name + '" content="' + esc(value) + '" />').join('\n  ');
-  html = html.replace('</head>', social + '\n</head>');
+  const collectionUrl = BASE + prefix(lang) + '/collection.html#bundles';
+  const labels = { en: ['Home', 'Routines'], nl: ['Home', 'Routines'], fr: ['Accueil', 'Routines'] }[lang];
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage', '@id': canonical + '#page',
+        url: canonical, name: title, description, inLanguage: lang,
+        primaryImageOfPage: { '@type': 'ImageObject', url: image },
+        publisher: { '@id': BASE + '/#organization' },
+        mainEntity: { '@id': canonical + '#products' },
+        breadcrumb: { '@id': canonical + '#breadcrumb' }
+      },
+      {
+        '@type': 'ItemList', '@id': canonical + '#products', name: bundle.name,
+        numberOfItems: bundle.products.length,
+        itemListElement: bundle.products.map((p, index) => ({
+          '@type': 'ListItem', position: index + 1,
+          name: PRODUCTS[lang][p].name,
+          url: BASE + prefix(lang) + '/product.html?p=' + p
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList', '@id': canonical + '#breadcrumb',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: labels[0], item: BASE + prefix(lang) + '/' },
+          { '@type': 'ListItem', position: 2, name: labels[1], item: collectionUrl },
+          { '@type': 'ListItem', position: 3, name: bundle.name, item: canonical }
+        ]
+      }
+    ]
+  };
+  html = html.replace('</head>', social + '\n<script type="application/ld+json">' + JSON.stringify(schema).replace(/</g, '\\u003c') + '</script>\n</head>');
   // Existing interactive bundle markup still renders as usual. Provide useful
   // content for visitors without JavaScript, with actual product links.
   const list = bundle.products.map(p => '<li><a href="' + prefix(lang) + '/product.html?p=' + p + '">' + esc(PRODUCTS[lang][p].name) + '</a></li>').join('');
