@@ -1,3 +1,48 @@
+// SESE brand typography: applies to the sitewide public storefront.
+// This shared, defer-loaded entry point avoids duplicating declarations in page markup.
+(function applySeseBrand() {
+  'use strict';
+  const style = document.createElement('style');
+  style.id = 'sese-brand-typography';
+  style.textContent = `
+    @font-face {
+      font-family: "Todes SESE";
+      src: url("/project/fonts/Todes-Light.woff2") format("woff2"), url("/project/fonts/Todes-Light.otf") format("opentype");
+      font-style: normal; font-weight: 300; font-display: swap;
+    }
+    :root {
+      --font-display: "Todes SESE", "Times New Roman", serif !important;
+      --font-body: "Todes SESE", "Times New Roman", serif !important;
+      --font-ui: "Todes SESE", "Times New Roman", serif !important;
+      --D: "Todes SESE", "Times New Roman", serif !important;
+      --U: "Todes SESE", "Times New Roman", serif !important;
+    }
+    body, body :where(a,button,input,textarea,select,label,p,h1,h2,h3,h4,h5,h6,span,div,li,dt,dd,td,th,small,time,figcaption,strong,b,em,i,blockquote,summary,legend):not(svg *):not([aria-hidden="true"]):not([class*="icon"]) {
+      font-family: var(--font-display) !important;
+      font-weight: 300 !important;
+      font-synthesis: style;
+    }
+    @media (max-width: 360px) {
+       .wordmark { white-space: nowrap !important; flex-shrink: 0 !important; font-size: 16px !important; letter-spacing: .12em !important; }
+    }
+  `;
+  document.head.appendChild(style);
+  function updateCopyright() {
+    const year = new Date().getFullYear();
+    document.querySelectorAll('footer').forEach(footer => {
+      const walker = document.createTreeWalker(footer, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (/©\s*20\d{2}\s+SESE\b/.test(node.nodeValue)) {
+          node.nodeValue = node.nodeValue.replace(/(©\s*)20\d{2}(\s+SESE\b)/g, (_, prefix, suffix) => prefix + year + suffix);
+        }
+      }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateCopyright, { once: true });
+  else updateCopyright();
+})();
+
 // =============================================================
 //  SESE Sticky Header - runs on every page.
 //  Makes the existing header sticky and hides it on scroll-down
