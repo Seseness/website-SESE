@@ -22,7 +22,7 @@ export default function handler(req, res) {
   const [title, description] = bundle.seo[lang];
   const canonical = page(lang, key);
   const image = BASE + '/project/assets/products-new/' + bundle.image;
-  const shell = fs.readFileSync(path.join(process.cwd(), prefix(lang).slice(1), 'bundle-contents.html'), 'utf8');
+  const shell = fs.readFileSync(path.join(process.cwd(), prefix(lang).slice(1), 'bundle-contents.shell.html'), 'utf8');
   let html = shell.replace('<html lang="' + lang + '">', '<html lang="' + lang + '" data-bundle-seo>')
     .replace(/<title>[^<]*<\/title>/, '<title>' + esc(title) + '</title>')
     .replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="' + esc(description) + '" />')

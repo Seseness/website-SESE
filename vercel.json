@@ -8,7 +8,7 @@
       "includeFiles": "{blog-post.shell.html,nl/blog-post.shell.html,fr/blog-post.shell.html}"
     },
     "api/render-bundle.js": {
-      "includeFiles": "{bundle-contents.html,nl/bundle-contents.html,fr/bundle-contents.html}"
+      "includeFiles": "{bundle-contents.shell.html,nl/bundle-contents.shell.html,fr/bundle-contents.shell.html}"
     }
   },
   "rewrites": [
