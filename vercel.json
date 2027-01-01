@@ -6,14 +6,47 @@
     },
     "api/render-post.js": {
       "includeFiles": "{blog-post.shell.html,nl/blog-post.shell.html,fr/blog-post.shell.html}"
+    },
+    "api/render-bundle.js": {
+      "includeFiles": "{bundle-contents.html,nl/bundle-contents.html,fr/bundle-contents.html}"
     }
   },
   "rewrites": [
-    { "source": "/product.html", "destination": "/api/render-product?lang=en" },
-    { "source": "/nl/product.html", "destination": "/api/render-product?lang=nl" },
-    { "source": "/fr/product.html", "destination": "/api/render-product?lang=fr" },
-    { "source": "/blog-post.html", "destination": "/api/render-post?lang=en" },
-    { "source": "/nl/blog-post.html", "destination": "/api/render-post?lang=nl" },
-    { "source": "/fr/blog-post.html", "destination": "/api/render-post?lang=fr" }
+    {
+      "source": "/product.html",
+      "destination": "/api/render-product?lang=en"
+    },
+    {
+      "source": "/nl/product.html",
+      "destination": "/api/render-product?lang=nl"
+    },
+    {
+      "source": "/fr/product.html",
+      "destination": "/api/render-product?lang=fr"
+    },
+    {
+      "source": "/blog-post.html",
+      "destination": "/api/render-post?lang=en"
+    },
+    {
+      "source": "/nl/blog-post.html",
+      "destination": "/api/render-post?lang=nl"
+    },
+    {
+      "source": "/fr/blog-post.html",
+      "destination": "/api/render-post?lang=fr"
+    },
+    {
+      "source": "/bundle-contents.html",
+      "destination": "/api/render-bundle?lang=en"
+    },
+    {
+      "source": "/nl/bundle-contents.html",
+      "destination": "/api/render-bundle?lang=nl"
+    },
+    {
+      "source": "/fr/bundle-contents.html",
+      "destination": "/api/render-bundle?lang=fr"
+    }
   ]
 }

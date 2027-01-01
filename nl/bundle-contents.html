@@ -854,10 +854,12 @@ const BUNDLES = {
   },
 };
 
-const bundleKey = new URLSearchParams(window.location.search).get('b') || 'forever-routine';
-const bundle = BUNDLES[bundleKey] || BUNDLES['forever-routine'];
+const requestedBundle = new URLSearchParams(window.location.search).get('b');
+const bundleKey = Object.hasOwn(BUNDLES, requestedBundle) ? requestedBundle : 'forever-routine';
+const bundle = BUNDLES[bundleKey];
 
-document.title = `Wat zit erin: ${bundle.name} | SESE`;
+// Vercel supplies the localized page title in the initial response.
+if (!document.documentElement.hasAttribute('data-bundle-seo')) document.title = bundle.name + ' | SESE';
 document.getElementById('canonical-link').href = 'https://www.sese.be/nl/bundle-contents.html?b=' + bundleKey;
 document.getElementById('hreflang-en').href = 'https://www.sese.be/bundle-contents.html?b=' + bundleKey;
 document.getElementById('hreflang-nl').href = 'https://www.sese.be/nl/bundle-contents.html?b=' + bundleKey;
@@ -1031,7 +1033,7 @@ document.getElementById('bundle-add-btn').addEventListener('click', (e) => {
 
   if (window.location.search) {
     document.querySelectorAll('.nav-right a[href*="bundle-contents.html"], .nav-drawer-lang a[href*="bundle-contents.html"], .lang-foot a[href*="bundle-contents.html"]').forEach(function(a){
-      a.setAttribute('href', a.getAttribute('href') + window.location.search);
+      if (!a.getAttribute('href').includes('?')) a.setAttribute('href', a.getAttribute('href') + window.location.search);
     });
   }
 })();
