@@ -6,16 +6,16 @@
   style.id = 'sese-brand-typography';
   style.textContent = `
     @font-face {
-      font-family: "Todes";
+      font-family: "Todes SESE";
       src: url("/project/fonts/Todes-Light.woff2") format("woff2"), url("/project/fonts/Todes-Light.otf") format("opentype");
       font-style: normal; font-weight: 300; font-display: swap;
     }
     :root {
-      --font-display: "Todes", "Times New Roman", serif !important;
-      --font-body: "Todes", "Times New Roman", serif !important;
-      --font-ui: "Todes", "Times New Roman", serif !important;
-      --D: "Todes", "Times New Roman", serif !important;
-      --U: "Todes", "Times New Roman", serif !important;
+      --font-display: "Todes SESE", "Times New Roman", serif !important;
+      --font-body: "Todes SESE", "Times New Roman", serif !important;
+      --font-ui: "Todes SESE", "Times New Roman", serif !important;
+      --D: "Todes SESE", "Times New Roman", serif !important;
+      --U: "Todes SESE", "Times New Roman", serif !important;
     }
     body, body :where(a,button,input,textarea,select,label,p,h1,h2,h3,h4,h5,h6,span,div,li,dt,dd,td,th,small,time,figcaption,strong,b,em,i,blockquote,summary,legend):not(svg *):not([aria-hidden="true"]):not([class*="icon"]) {
       font-family: var(--font-display) !important;
