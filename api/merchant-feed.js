@@ -19,6 +19,18 @@ const PRODUCTS_FOR_MERCHANT = {
   'smoothing-eye-cream': '213635',
   'spf50-stick': '213636',
 };
+// Actual Shopify variant shipping weights verified 2027-01-01.
+const SHIPPING_WEIGHT_G = {
+  "cleansing-foam": 305,
+  "hydrating-toner": 340,
+  "vitamin-c-serum": 160,
+  "peptide-serum": 175,
+  "retinol-alt-serum": 160,
+  "firming-day-cream": 181,
+  "ceramide-night-cream": 175,
+  "smoothing-eye-cream": 138,
+  "spf50-stick": 140
+};
 const esc = value => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
@@ -45,6 +57,7 @@ export function createMerchantFeed(lang) {
       tag('price', price.toFixed(2) + ' EUR'),
       tag('availability', 'in_stock'),
       tag('condition', 'new'),
+      tag('shipping_weight', SHIPPING_WEIGHT_G[key] + ' g'),
       tag('brand', 'SESE'),
       // Selfnamed does not assign GTINs for private label products, and no
       // manufacturer part number or barcode has been verified for these items.
