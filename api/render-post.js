@@ -19,7 +19,7 @@ function jsonLdScript(obj) {
 
 const HREFLANG_IDS = ['en', 'nl', 'fr', 'x-default'];
 
-function splice(shell, view) {
+function splice(shell, view, postId) {
   let html = shell;
 
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeAttr(view.title)}</title>`);
@@ -78,6 +78,13 @@ function splice(shell, view) {
     `<div class="related-section" id="related-section">${view.relatedHtml}</div>`
   );
 
+  // Server-render the language switches, including the article ID for crawlers and no-JS clients.
+  html = html.replace(/(<a href=")((?:\.\.\/)?(?:(?:nl|fr)\/)?blog-post\.html)(")/g,
+    (_, start, href, end) => `${start}${href}?p=${postId}${end}`);
+  // The legacy client fallback only supplies the query when the server has not already done so.
+  html = html.replace("a.setAttribute('href', a.getAttribute('href') + window.location.search);",
+    "if (!a.getAttribute('href').includes('?')) a.setAttribute('href', a.getAttribute('href') + window.location.search);");
+
   return html;
 }
 
@@ -100,7 +107,7 @@ export default async function handler(req, res) {
   }
 
   const view = renderPostView(lang, post, langPosts);
-  const html = splice(shell, view);
+  const html = splice(shell, view, post.id);
 
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400');
