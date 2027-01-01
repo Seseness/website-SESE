@@ -1603,7 +1603,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aqua, Cocamidopropyl Betaine, Rosa Damascena (Rose) Flower Water*, Glycerin, Sucrose Cocoate, Sodium Levulinate, Lactic Acid, Sodium Anisate, Calendula Officinalis (Calendula) Flower Extract*, Chamomilla Recutita (Camomile) Flower Extract*, Parfum, Benzyl Alcohol, Sodium Benzoate, Potassium Sorbate.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "hydrating-toner",
         "peptide-serum",
@@ -1764,7 +1764,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aqua, Rosa Damascena (Rose) Flower Water*, Glycerin**, Sodium PCA, Benzyl Alcohol, Chamomilla Recutita (Camomile) Flower Extract*, Fragaria Ananassa (Strawberry) Fruit Extract*, Sodium Benzoate, Potassium Sorbate, Sodium Hyaluronate, Lactic Acid, Citric Acid.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Geen toegevoegd parfum. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Geen toegevoegd parfum. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "cleansing-foam",
         "vitamin-c-serum",
@@ -1925,7 +1925,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aqua/Water, Glycerin**, Cetearyl Alcohol, Simmondsia Chinensis (Jojoba) Seed Oil*, Pentylene Glycol, Butylene Glycol, Ascorbyl Glucoside, Glyceryl Stearate Citrate, Sodium PCA, Polyglyceryl-6 Stearate, Caprylic/Capric Triglyceride, Ferulic Acid, Hippophae Rhamnoides (Sea Buckthorn) Fruit Oil*, Tocopherol, Coco-Caprylate/Caprate, Dicaprylyl Carbonate, Isoamyl Laurate, Triheptanoin, Potassium Hydroxide, Prunus Amygdalus Dulcis (Sweet Almond) Oil*, Parfum/Fragrance, Cellulose, Sodium Citrate, Xanthan Gum, Polyglyceryl-6 Behenate, Persea Gratissima (Avocado) Oil*, Rosa Canina (Rosehip) Fruit Oil*, Ascorbyl Palmitate, Ricinus Communis (Castor) Seed Oil*, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Sodium Phytate, Citric Acid, Limonene***, Citrus Aurantium Peel Oil, Geranyl Acetate***, Citrus Limon Peel Oil, Linalool***, Pinene***, Geraniol***, Pelargonium Graveolens Flower Oil, Citronellol***, Vanillin, Beta-Caryophyllene***, Carvone***.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "hydrating-toner",
         "peptide-serum",
@@ -2086,7 +2086,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aloe Barbadensis (Aloe) Leaf Juice*, Glycerin, Simmondsia Chinensis (Jojoba) Seed Oil*, Aqua/Water, Pentylene Glycol, Cetearyl Alcohol, Sodium PCA, Isoamyl Laurate, Glyceryl Stearate Citrate, Dipalmitoyl Hydroxyproline, Propanediol, Parfum/Fragrance, Caprylic/Capric Triglyceride, Fragaria Ananassa (Strawberry) Seed Oil, Vaccinium Myrtillus (Blueberry) Seed Oil*, Xanthan Gum, Hexapeptide-11, Phytosterols, Ricinus Communis (Castor) Seed Oil*, Ascorbyl Palmitate, Hydrolyzed Hyaluronic Acid, Potassium Hydroxide, Sodium Hyaluronate, Sodium Phytate, Tocopherol, Leuconostoc/Radish Root Ferment Filtrate, Ginkgo Biloba Leaf Extract, CI 77491 (Iron Oxides), Citric Acid, Sodium Benzoate, Potassium Sorbate, Glycolipids, Linalool***, Geraniol***, Citronellol***.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "cleansing-foam",
         "hydrating-toner",
@@ -2247,7 +2247,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aloe Barbadensis (Aloe) Leaf Juice*, Glycerin**, Simmondsia Chinensis (Jojoba) Seed Oil*, Pentylene Glycol, Polyglyceryl-6 Stearate, Cetearyl Alcohol, Propanediol, Dicaprylyl Carbonate, Astrocaryum Murumuru Seed Butter, Gossypium Herbaceum Seed Oil, Isoamyl Laurate, Bidens Pilosa Extract, Polyglyceryl-6 Behenate, Linum Usitatissimum Seed Oil, Parfum/Fragrance, Cellulose, Aqua/Water, Hippophae Rhamnoides (Sea Buckthorn) Fruit Extract*, Lactic Acid, Xanthan Gum, Rhodomyrtus Tomentosa (Rose Myrtle) Fruit Extract, Caprylic/Capric Triglyceride, Rosa Canina (Rosehip) Fruit Oil*, Mangifera Indica (Mango) Seed Butter*, Hydrolyzed Hyaluronic Acid, Sodium Hyaluronate, Sodium Phytate, Octyldodecanol, Tocopherol, Geraniol***, Citronellol***, Pelargonium Graveolens Flower Oil, Linalool***, Citral***.",
-      "inciNote": "Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "cleansing-foam",
         "hydrating-toner",
@@ -2408,7 +2408,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aloe Barbadensis (Aloe) Leaf Juice*, Simmondsia Chinensis (Jojoba) Seed Oil*, Glycerin**, Pentylene Glycol, Polyglyceryl-6 Stearate, Cetearyl Alcohol, Betaine, Isoamyl Laurate, Aqua, Butyrospermum Parkii (Shea) Butter*, Parfum, Caprylic/Capric Triglyceride, Polyglyceryl-6 Behenate, Cellulose, CI 77891 (Titanium Dioxide), Mica, Palmitic Acid, Stearic Acid, Vaccinium Vitis-Idaea (Lingonberry) Fruit Extract*, Xanthan Gum, Echinacea Purpurea (Coneflower) Flower/Leaf/Stem Extract*, Ribes Nigrum (Black Currant) Fruit Extract*, Sambucus Nigra (Elder) Flower Extract*, Ascorbyl Palmitate, Persea Gratissima (Avocado) Oil*, Tocopherol, Hydrolyzed Hyaluronic Acid, Potassium Hydroxide, Sodium Hyaluronate, Sodium Phytate, Alteromonas Ferment Extract, Phenethyl Alcohol, Tin Oxide, Alcohol**, Benzyl Salicylate***, Limonene***, Citral***, Linalool***.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "peptide-serum",
         "vitamin-c-serum",
@@ -2569,7 +2569,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aloe Barbadensis (Aloe) Leaf Juice*, Theobroma Cacao (Cocoa) Seed Butter*, Simmondsia Chinensis (Jojoba) Seed Oil*, Helianthus Annuus (Sunflower) Seed Oil*, Dicaprylyl Carbonate, Pentylene Glycol, Polyglyceryl-6 Stearate, Cetearyl Alcohol, Glycerin**, Helianthus Annuus (Sunflower) Seed Cera, Butyrospermum Parkii (Shea) Butter*, Olea Europaea (Olive) Oil Unsaponifiables, Sodium PCA, Palmitic Acid, Stearic Acid, Polyglyceryl-6 Behenate, Parfum, Cellulose, Rhus Verniciflua Peel Cera / Rhus Succedanea Fruit Cera, Shorea Robusta Resin, Hippophae Rhamnoides (Sea Buckthorn) Fruit Extract*, Xanthan Gum, Paeonia Lactiflora (Peony) Root Extract, Sambucus Nigra (Elder) Fruit Extract*, Vaccinium Macrocarpon (Cranberry) Seed Oil*, Glycosphingolipids, Glycolipids, Aqua, Sodium Phytate, Ascorbyl Palmitate, Tocopherol, Lactic Acid, Sodium Hyaluronate, Linalool***, Limonene***.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "retinol-alt-serum",
         "peptide-serum",
@@ -2730,7 +2730,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Aloe Barbadensis (Aloe) Leaf Juice*, Simmondsia Chinensis (Jojoba) Seed Oil*, Glycerin**, Pentylene Glycol, Polyglyceryl-6 Stearate, Cetearyl Alcohol, Isoamyl Laurate, Dipalmitoyl Hydroxyproline, Sodium PCA, Parfum, Polyglyceryl-6 Behenate, Cellulose, Butyrospermum Parkii (Shea) Butter*, Caprylic/Capric Triglyceride, Palmitic Acid, Stearic Acid, Xanthan Gum, Aesculus Hippocastanum (Horse Chestnut) Seed Extract*, Camellia Sinensis (Black Tea) Leaf Extract*, Ascorbyl Palmitate, Glycosphingolipids, Tocopherol, Glycolipids, Aqua, Hydrolysed Hyaluronic Acid, Sodium Hyaluronate, Sodium Phytate, Potassium Hydroxide, Escin, Limonene***, Linalool***, Coumarin***, Geraniol***.",
-      "inciNote": "COSMOS Natural gecertificeerd. Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "COSMOS Natural gecertificeerd. Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "peptide-serum",
         "firming-day-cream",
@@ -2891,7 +2891,7 @@ export const PRODUCTS = {
         }
       ],
       "inci": "Zinc Oxide, Dicaprylyl Carbonate, Oryza Sativa (Rice) Bran Oil, Vegetable Oil, Isoamyl Laurate, CI 77891 (Titanium Dioxide), Helianthus Annuus (Sunflower) Seed Wax, Oryza Sativa (Rice) Bran Wax, Rhus Succedanea Fruit Wax, Hydrated Silica, Simmondsia Chinensis (Jojoba) Seed Oil*, Silica, Jojoba Esters, Theobroma Cacao (Cocoa) Seed Butter*, Parfum/Fragrance, Tocopherol, Hippophae Rhamnoides (Sea Buckthorn) Fruit Oil*, Nigella Sativa (Black Cumin) Seed Oil*, CI 77491, CI 77492, CI 77499 (Iron Oxides), Glycolipids, Glycosphingolipids, Aqua/Water, Vanillin, Terpineol***, Linalyl Acetate***, Anethole***, Geraniol***.",
-      "inciNote": "Veganistisch. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
+      "inciNote": "Vegan. Natuurlijke geur, zonder ftalaten. * uit biologische teelt · ** gemaakt met biologische ingrediënten · *** uit natuurlijke etherische oliën.",
       "pairs": [
         "firming-day-cream",
         "vitamin-c-serum",
