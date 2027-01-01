@@ -532,14 +532,13 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
 <style id="no-detect">a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font:inherit !important;letter-spacing:inherit !important}</style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/project/css/product-thumbnails.css">
 </head>
 <body>
 
 <div id="toast"></div>
 
 <div class="announce">
-    <span>EU-verzending met tracking</span>
-    <span class="dot">·</span>
     <span>100% veganistisch · De meeste producten COSMOS Natural gecertificeerd</span>
   </div>
 
@@ -657,10 +656,11 @@ function renderNotFound() {
 
 function bindEvents(key, p) {
   // thumbnail switcher
-  document.querySelectorAll('.thumb').forEach(t => {
+  document.querySelectorAll('.thumb[data-src]').forEach(t => {
     t.addEventListener('click', () => {
-      document.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.thumb[data-src]').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-pressed','false'); });
       t.classList.add('active');
+      t.setAttribute('aria-pressed','true');
       const src = t.dataset.src;
       const bg  = t.dataset.bg;
       if (src) {

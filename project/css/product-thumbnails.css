@@ -1,0 +1,29 @@
+/* SESE: consistent, product-centred small image frames. */
+.product-thumb[data-product-thumb] { position:relative; }
+.product-thumb[data-product-thumb] picture {position:absolute!important;inset:0;display:block!important;width:100%!important;height:100%!important;overflow:hidden;border-radius:inherit}
+.product-thumb[data-product-thumb] img {position:absolute!important;left:50%!important;top:50%!important;height:var(--thumb-h)!important;width:auto!important;max-width:none!important;max-height:none!important;transform:translate(var(--thumb-x),var(--thumb-y))!important;object-fit:contain!important;background:none!important;border-radius:0!important;mix-blend-mode:normal!important}
+body .cart-item, body .cart-item:has(.item-img--bundle) {grid-template-columns:112px minmax(0,1fr) auto!important;gap:24px}
+body .cart-item .item-img {width:112px!important;height:84px!important;display:block;position:relative;overflow:hidden;border-radius:12px}
+body .cart-item .item-img--bundle picture {display:block;width:100%;height:100%}
+body .cart-item .item-img--bundle img {width:100%!important;height:100%!important;object-fit:cover!important;object-position:center;background:none!important;border-radius:0!important}
+body .cart-item .item-info {min-width:0}
+body .cart-item .item-name {text-decoration:none;overflow-wrap:anywhere}
+body .cart-item .item-name:hover {text-decoration:underline}
+body .cart-item a:focus-visible, .thumb:focus-visible {outline:2px solid #3a7d94;outline-offset:3px}
+button.thumb {padding:0;font:inherit;cursor:pointer}
+@media(max-width:768px){
+ body .cart-item,body .cart-item:has(.item-img--bundle){grid-template-columns:88px minmax(0,1fr)!important;gap:12px;align-items:center}
+ body .cart-item .item-img{width:88px!important;height:66px!important;border-radius:10px}
+ body .cart-item .item-controls{grid-column:1/-1;min-width:0;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+ body .cart-item .qty-btn{min-width:40px;min-height:40px}
+ body .cart-item .remove-btn{min-height:40px}
+}
+[data-product-thumb="cleansing-foam"]{--thumb-h:119.492%;--thumb-x:-49.833%;--thumb-y:-47.663%;}
+[data-product-thumb="hydrating-toner"]{--thumb-h:115.663%;--thumb-x:-50.133%;--thumb-y:-48.241%;}
+[data-product-thumb="vitamin-c-serum"]{--thumb-h:148.666%;--thumb-x:-50.067%;--thumb-y:-53.844%;}
+[data-product-thumb="peptide-serum"]{--thumb-h:169.465%;--thumb-x:-49.967%;--thumb-y:-58.543%;}
+[data-product-thumb="retinol-alt-serum"]{--thumb-h:162.354%;--thumb-x:-50.067%;--thumb-y:-58.191%;}
+[data-product-thumb="firming-day-cream"]{--thumb-h:132.780%;--thumb-x:-50.000%;--thumb-y:-51.432%;}
+[data-product-thumb="ceramide-night-cream"]{--thumb-h:132.780%;--thumb-x:-50.033%;--thumb-y:-51.432%;}
+[data-product-thumb="smoothing-eye-cream"]{--thumb-h:187.570%;--thumb-x:-49.700%;--thumb-y:-58.317%;}
+[data-product-thumb="spf50-stick"]{--thumb-h:174.343%;--thumb-x:-50.000%;--thumb-y:-55.101%;}

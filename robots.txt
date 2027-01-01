@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /cart.html
 Disallow: /coming-soon.html
 Disallow: /*.shell.html$
 

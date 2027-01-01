@@ -25,7 +25,8 @@ const ROUTINE_STEPS_FR = [
   { n:'05', l:'Protéger' },
 ];
 
-const TRUSTPILOT_URL = 'https://www.trustpilot.com/review/YOUR_STORE.myshopify.com';
+
+const PRODUCT_SKU = {"cleansing-foam": "213628", "hydrating-toner": "213629", "vitamin-c-serum": "213630", "peptide-serum": "213631", "retinol-alt-serum": "213632", "firming-day-cream": "213633", "ceramide-night-cream": "213634", "smoothing-eye-cream": "213635", "spf50-stick": "213636"};
 
 export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www.sese.be') {
   const p = PRODUCTS[key];
@@ -45,6 +46,9 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': canonicalUrl + '#product',
+    url: canonicalUrl,
+    sku: PRODUCT_SKU[key],
     name: p.name,
     description: metaDescription,
     image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
@@ -53,6 +57,7 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
       '@type': 'Offer',
       price: p.price.replace('€', ''),
       priceCurrency: 'EUR',
+      seller: { '@id': baseUrl + '/#organization' },
       availability: 'https://schema.org/InStock',
       url: canonicalUrl,
     },
@@ -74,7 +79,7 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
 
   // thumbs html
   const thumbsHtml = p.imgs.map((im, i) =>
-    `<div class="thumb${i===0?' active':''}${im.photo?' thumb--photo':''}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture><source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" /></picture></div>`
+    `<button type="button" class="thumb${i===0?' active product-thumb':''}${im.photo?' thumb--photo':''}" ${i===0?'data-product-thumb="'+key+'"':''} aria-label="${p.name} · ${i+1}/${p.imgs.length}" aria-pressed="${i===0?'true':'false'}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture>${i===0?`<img src="/project/assets/cart-thumbs/${key}.webp" alt="" loading="lazy" />`:`<source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" />`}</picture></button>`
   ).join('') + (p.imgs.length < 4 ? `<div class="thumb" style="background-color:${p.color};opacity:0.4;"></div>`.repeat(4-p.imgs.length) : '');
 
   // chips html
@@ -133,7 +138,7 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
         <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
-        <button class="zoom-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></button>
+        
       </div>
     </div>
 
@@ -310,6 +315,9 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': canonicalUrl + '#product',
+    url: canonicalUrl,
+    sku: PRODUCT_SKU[key],
     name: p.name,
     description: metaDescription,
     image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
@@ -318,6 +326,7 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
       '@type': 'Offer',
       price: p.price.replace('€', ''),
       priceCurrency: 'EUR',
+      seller: { '@id': baseUrl + '/#organization' },
       availability: 'https://schema.org/InStock',
       url: canonicalUrl,
     },
@@ -339,7 +348,7 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
 
   // thumbs html
   const thumbsHtml = p.imgs.map((im, i) =>
-    `<div class="thumb${i===0?' active':''}${im.photo?' thumb--photo':''}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture><source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" /></picture></div>`
+    `<button type="button" class="thumb${i===0?' active product-thumb':''}${im.photo?' thumb--photo':''}" ${i===0?'data-product-thumb="'+key+'"':''} aria-label="${p.name} · ${i+1}/${p.imgs.length}" aria-pressed="${i===0?'true':'false'}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture>${i===0?`<img src="/project/assets/cart-thumbs/${key}.webp" alt="" loading="lazy" />`:`<source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" />`}</picture></button>`
   ).join('') + (p.imgs.length < 4 ? `<div class="thumb" style="background-color:${p.color};opacity:0.4;"></div>`.repeat(4-p.imgs.length) : '');
 
   // chips html
@@ -398,7 +407,7 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
         <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
-        <button class="zoom-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></button>
+        
       </div>
     </div>
 
@@ -575,6 +584,9 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
   const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
+    '@id': canonicalUrl + '#product',
+    url: canonicalUrl,
+    sku: PRODUCT_SKU[key],
     name: p.name,
     description: metaDescription,
     image: p.imgs.map(im => baseUrl + '/' + im.src.replace(/^\.\.\//, '')),
@@ -583,6 +595,7 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
       '@type': 'Offer',
       price: p.price.replace('€', ''),
       priceCurrency: 'EUR',
+      seller: { '@id': baseUrl + '/#organization' },
       availability: 'https://schema.org/InStock',
       url: canonicalUrl,
     },
@@ -604,7 +617,7 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
 
   // thumbs html
   const thumbsHtml = p.imgs.map((im, i) =>
-    `<div class="thumb${i===0?' active':''}${im.photo?' thumb--photo':''}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture><source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" /></picture></div>`
+    `<button type="button" class="thumb${i===0?' active product-thumb':''}${im.photo?' thumb--photo':''}" ${i===0?'data-product-thumb="'+key+'"':''} aria-label="${p.name} · ${i+1}/${p.imgs.length}" aria-pressed="${i===0?'true':'false'}" data-src="${im.src}" data-bg="${im.bg}" data-photo="${im.photo?'1':''}" style="background-color:${im.bg}"><picture>${i===0?`<img src="/project/assets/cart-thumbs/${key}.webp" alt="" loading="lazy" />`:`<source srcset="${im.src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${im.src}" alt="" loading="lazy" />`}</picture></button>`
   ).join('') + (p.imgs.length < 4 ? `<div class="thumb" style="background-color:${p.color};opacity:0.4;"></div>`.repeat(4-p.imgs.length) : '');
 
   // chips html
@@ -663,7 +676,7 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
         <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
-        <button class="zoom-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v6M8 11h6"/></svg></button>
+        
       </div>
     </div>
 

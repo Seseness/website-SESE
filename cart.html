@@ -339,14 +339,13 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
 <style id="no-detect">a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !important;font:inherit !important;letter-spacing:inherit !important}</style>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="/project/css/product-thumbnails.css">
 </head>
 <body>
 <div class="page">
 
   <!-- Announcement -->
   <div class="announce">
-    <span>Tracked EU delivery</span>
-    <span class="dot">·</span>
     <span>Most products COSMOS Natural Certified</span>
     <span class="dot">·</span>
     <span>Vegan</span>
@@ -507,11 +506,9 @@ function renderCart() {
     const linePrice = b.price * entry.qty;
     return `
       <div class="cart-item" data-key="${entry.key}">
-        <div class="item-img item-img--bundle" style="background-color:${b.bg}">
-          <picture>${b.imgMobile ? `<source media="(max-width: 768px)" srcset="${b.imgMobile}">` : ''}<img src="${b.img}" alt="${b.name}" loading="lazy" /></picture>
-        </div>
+        <a class="item-img item-img--bundle" style="background-color:${b.bg}" href="bundle-contents.html?b=${entry.key === 'forever-bundle' ? 'forever-routine' : entry.key}" aria-label="${b.name}"><picture><img src="/project/assets/cart-thumbs/${entry.key}.webp" alt="${b.name}" loading="lazy" /></picture></a>
         <div class="item-info">
-          <div class="item-name">${b.name}</div>
+          <a class="item-name" href="bundle-contents.html?b=${entry.key === 'forever-bundle' ? 'forever-routine' : entry.key}">${b.name}</a>
           <div class="item-price">Bundle · €${b.price}</div>
         </div>
         <div class="item-controls">
@@ -531,11 +528,9 @@ function renderCart() {
     if (!p) return '';
     return `
       <div class="cart-item" data-key="${item.key}">
-        <div class="item-img" style="background-color:${p.bg}">
-          <picture><source srcset="${p.img.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img src="${p.img}" alt="${p.name}" loading="lazy" /></picture>
-        </div>
+        <a class="item-img product-thumb" data-product-thumb="${item.key}" style="background-color:${p.bg}" href="product.html?p=${item.key}" aria-label="${p.name}"><picture><img src="/project/assets/cart-thumbs/${item.key}.webp" alt="${p.name}" loading="lazy" /></picture></a>
         <div class="item-info">
-          <div class="item-name">${p.name}</div>
+          <a class="item-name" href="product.html?p=${item.key}">${p.name}</a>
           <div class="item-price">€${p.price}</div>
         </div>
         <div class="item-controls">
