@@ -1,14 +1,10 @@
 // =============================================================
-//  SESE Welcome Popup - first-visit email capture (10% off)
-//  Reuses handleNewsletterSubmit() from newsletter.js; sets a
-//  discount code in localStorage that sese-cart.js applies at
-//  checkout. No new server-side secrets, no new API routes.
+//  SESE Welcome Popup - newsletter invitation only.
+//  Reuses handleNewsletterSubmit() from newsletter.js.
 // =============================================================
 
 (() => {
   const SHOWN_KEY    = 'sese_welcome_popup_v1';
-  const DISCOUNT_KEY = 'sese_discount_code';
-  const DISCOUNT_CODE = 'SESE2026';
   const SHOW_DELAY_MS = 2500;
 
   const path   = window.location.pathname;
@@ -18,31 +14,31 @@
     en: {
       live: true,
       title: 'Welcome to the SESE community',
-      text: 'Sign up for our newsletter and get 10% off your first order.',
+      text: 'Join our newsletter for skincare advice and SESE news.',
       extra: 'Honest skincare tips, first access to new products, and no spam. Promise.',
       placeholder: 'your@email.com',
-      cta: 'Yes, I want 10% off',
-      microcopy: 'You’ll receive your discount code straight to your inbox.',
+      cta: 'Subscribe',
+      microcopy: 'Unsubscribe at any time.',
       closeLink: 'Not now',
     },
     nl: {
       live: true,
       title: 'Welkom in de SESE-community',
-      text: 'Schrijf je in voor onze nieuwsbrief en ontvang 10% korting op je eerste bestelling.',
+      text: 'Schrijf je in voor onze nieuwsbrief met huidverzorgingsadvies en SESE-nieuws.',
       extra: 'Eerlijke skincare-tips, nieuwe producten als eerste zien, en geen spam. Beloofd.',
       placeholder: 'jouw@email.com',
-      cta: 'Ja, ik wil 10% korting',
-      microcopy: 'Je ontvangt de kortingscode meteen per mail.',
+      cta: 'Inschrijven',
+      microcopy: 'Je kunt je op elk moment uitschrijven.',
       closeLink: 'Nu niet',
     },
     fr: {
       live: true,
       title: 'Bienvenue dans la communauté SESE',
-      text: 'Inscris-toi à notre newsletter et reçois 10% de réduction sur ta première commande.',
+      text: 'Inscrivez-vous à notre newsletter pour des conseils de soin et les actualités SESE.',
       extra: 'Des conseils skincare honnêtes, nos nouveautés en avant-première, et zéro spam. Promis.',
       placeholder: 'ton@email.com',
-      cta: 'Oui, je veux 10% de réduction',
-      microcopy: 'Tu reçois ton code de réduction directement par e-mail.',
+      cta: 'S\'inscrire',
+      microcopy: 'Désinscription possible à tout moment.',
       closeLink: 'Pas maintenant',
     },
   };
@@ -181,7 +177,6 @@
       await handleNewsletterSubmit(e);
       const button = form.querySelector('button');
       if (button && typeof NL_MSG !== 'undefined' && button.textContent === NL_MSG.ok) {
-        localStorage.setItem(DISCOUNT_KEY, DISCOUNT_CODE);
         markShown();
         setTimeout(closePopup, 1500);
       }

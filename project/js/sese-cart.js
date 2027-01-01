@@ -5,18 +5,8 @@
 const SHOPIFY_DOMAIN = 'checkout.sese.be';
 const CART_KEY = 'sese_cart_v2';
 
-// Capture ?discount=CODE from links (e.g. the welcome-email button) so it
-// carries through to checkoutUrl() later, same mechanism the popup uses.
-(function captureDiscountFromUrl() {
-  const params = new URLSearchParams(window.location.search);
-  const code = params.get('discount');
-  if (!code) return;
-  localStorage.setItem('sese_discount_code', code);
-  params.delete('discount');
-  const query = params.toString();
-  const cleanUrl = window.location.pathname + (query ? '?' + query : '') + window.location.hash;
-  window.history.replaceState({}, '', cleanUrl);
-})();
+// Remove retired general promotion codes saved by older website versions.
+try { localStorage.removeItem('sese_discount_code'); } catch {}
 
 // Product catalogue - name, price, image, background colour
 const PRODUCT_CATALOGUE = {
@@ -90,10 +80,8 @@ const SESECart = {
       const p = PRODUCT_CATALOGUE[i.key];
       return p ? `${p.variant}:${i.qty}` : null;
     }).filter(Boolean).join(',');
-    const discountCode = localStorage.getItem('sese_discount_code');
     const lang = document.documentElement.lang.split('-')[0];
     const params = new URLSearchParams({ locale: ['nl','fr','en'].includes(lang) ? lang : 'en' });
-    if (discountCode) params.set('discount', discountCode);
     return `https://${SHOPIFY_DOMAIN}/cart/${lineItems}?${params}`;
   },
   updateBadge() {
