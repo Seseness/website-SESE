@@ -180,7 +180,7 @@
     form.addEventListener('submit', async (e) => {
       await handleNewsletterSubmit(e);
       const button = form.querySelector('button');
-      if (button && button.textContent.includes('Subscribed')) {
+      if (button && typeof NL_MSG !== 'undefined' && button.textContent === NL_MSG.ok) {
         localStorage.setItem(DISCOUNT_KEY, DISCOUNT_CODE);
         markShown();
         setTimeout(closePopup, 1500);
