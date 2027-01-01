@@ -52,15 +52,21 @@ export default async function handler(req, res) {
   const buyerIP = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
   if (!isIP(buyerIP)) return reject(400);
 
-  const token = process.env.SHOPIFY_NEWSLETTER_PRIVATE_TOKEN;
-  if (!token) return reject(503);
+  const privateToken = process.env.SHOPIFY_NEWSLETTER_PRIVATE_TOKEN;
+  const existingToken = process.env.SHOPIFY_STOREFRONT_TOKEN;
+  if (!privateToken && !existingToken) return reject(503);
+  // Reuse the already protected, existing Storefront credential if present.
+  // A scoped private token takes precedence when securely configured.
+  const auth = privateToken
+    ? { 'Shopify-Storefront-Private-Token': privateToken }
+    : { 'X-Shopify-Storefront-Access-Token': existingToken };
 
   try {
     const response = await fetch(`https://${STORE}/api/${API_VERSION}/graphql.json`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Shopify-Storefront-Private-Token': token,
+        ...auth,
         'Shopify-Storefront-Buyer-IP': buyerIP,
       },
       body: JSON.stringify({

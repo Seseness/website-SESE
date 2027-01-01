@@ -40,6 +40,11 @@ await run('unexpected operation',400,{...base,body:{email:'qa@example.invalid',q
 await run('missing buyer IP',400,{...base,headers:{...base.headers,'x-forwarded-for':undefined}},undefined,false);
 delete process.env.SHOPIFY_NEWSLETTER_PRIVATE_TOKEN;
 await run('missing config',503,base,undefined,false);
+process.env.SHOPIFY_STOREFRONT_TOKEN = 'test-fixture-existing-not-a-credential';
+await run('existing securely stored token',200);
+assert.equal(seen.opts.headers['X-Shopify-Storefront-Access-Token'],'test-fixture-existing-not-a-credential');
+assert.equal(seen.opts.headers['Shopify-Storefront-Private-Token'],undefined);
+delete process.env.SHOPIFY_STOREFRONT_TOKEN;
 process.env.SHOPIFY_NEWSLETTER_PRIVATE_TOKEN='test-fixture-not-a-credential';
 await run('upstream HTTP error',502,base,response(403,ok));
 await run('upstream GraphQL error',502,base,response(200,{errors:[{message:'test'}]}));
