@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="canonical" href="https://www.sese.be/fr/collection.html" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Boutique de soins visage anti-âge naturels | SESE","url":"https://www.sese.be/fr/collection.html","description":"Découvrez les nettoyants, lotions hydratantes, sérums vitamine C et peptides, crèmes de jour et de nuit, contour des yeux, SPF 50 et routines SESE.","isPartOf":{"@type":"WebSite","name":"SESE","url":"https://www.sese.be/"},"inLanguage":"fr"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Boutique de soins visage anti-âge naturels | SESE","url":"https://www.sese.be/fr/collection.html","description":"Découvrez les nettoyants, lotions hydratantes, sérums vitamine C et peptides, crèmes de jour et de nuit, contour des yeux, SPF 50 et routines SESE.","isPartOf":{"@type":"WebSite","name":"SESE","url":"https://www.sese.be/"},"inLanguage":"fr","mainEntity":{"@type":"ItemList","name":"Produits et rituels de soin SESE","numberOfItems":12,"itemListElement":[{"@type":"ListItem","position":1,"name":"Cleansing Foam","url":"https://www.sese.be/fr/product.html?p=cleansing-foam"},{"@type":"ListItem","position":2,"name":"Hydrating Toner","url":"https://www.sese.be/fr/product.html?p=hydrating-toner"},{"@type":"ListItem","position":3,"name":"Vitamin C Serum","url":"https://www.sese.be/fr/product.html?p=vitamin-c-serum"},{"@type":"ListItem","position":4,"name":"Peptide Serum","url":"https://www.sese.be/fr/product.html?p=peptide-serum"},{"@type":"ListItem","position":5,"name":"Retinol Alternative Serum","url":"https://www.sese.be/fr/product.html?p=retinol-alt-serum"},{"@type":"ListItem","position":6,"name":"Firming Day Cream","url":"https://www.sese.be/fr/product.html?p=firming-day-cream"},{"@type":"ListItem","position":7,"name":"Ceramide Night Cream","url":"https://www.sese.be/fr/product.html?p=ceramide-night-cream"},{"@type":"ListItem","position":8,"name":"Smoothing Eye Cream","url":"https://www.sese.be/fr/product.html?p=smoothing-eye-cream"},{"@type":"ListItem","position":9,"name":"SPF 50 Sunscreen Stick","url":"https://www.sese.be/fr/product.html?p=spf50-stick"},{"@type":"ListItem","position":10,"name":"The Forever Routine","url":"https://www.sese.be/fr/bundle-contents.html?b=forever-routine"},{"@type":"ListItem","position":11,"name":"The Beauty Sleep Ritual","url":"https://www.sese.be/fr/bundle-contents.html?b=beauty-sleep-ritual"},{"@type":"ListItem","position":12,"name":"The Full Ritual","url":"https://www.sese.be/fr/bundle-contents.html?b=full-ritual"}]}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.sese.be/fr/"},{"@type":"ListItem","position":2,"name":"Boutique","item":"https://www.sese.be/fr/collection.html"}]}</script>
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="SESE" />
@@ -320,6 +320,7 @@
     }
     .bundle-meta { padding: 20px 4px 0; flex: 1; display: flex; flex-direction: column; }
     .bundle-name {
+      display: block;
       font-size: 22px; line-height: 1.2; color: var(--ink);
       margin: 0 0 6px;
     }
@@ -720,7 +721,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€26</span>
             <div class="prod-actions">
-              <a href="product.html?p=cleansing-foam" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=cleansing-foam" class="btn-view" aria-label="Voir Cleansing Foam" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="cleansing-foam" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -736,7 +737,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€24</span>
             <div class="prod-actions">
-              <a href="product.html?p=hydrating-toner" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=hydrating-toner" class="btn-view" aria-label="Voir Hydrating Toner" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="hydrating-toner" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -752,7 +753,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€34</span>
             <div class="prod-actions">
-              <a href="product.html?p=vitamin-c-serum" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=vitamin-c-serum" class="btn-view" aria-label="Voir Vitamin C Serum" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="vitamin-c-serum" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -768,7 +769,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€34</span>
             <div class="prod-actions">
-              <a href="product.html?p=peptide-serum" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=peptide-serum" class="btn-view" aria-label="Voir Peptide Serum" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="peptide-serum" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -784,7 +785,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€26</span>
             <div class="prod-actions">
-              <a href="product.html?p=retinol-alt-serum" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=retinol-alt-serum" class="btn-view" aria-label="Voir Retinol Alternative Serum" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="retinol-alt-serum" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -800,7 +801,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€36</span>
             <div class="prod-actions">
-              <a href="product.html?p=firming-day-cream" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=firming-day-cream" class="btn-view" aria-label="Voir Firming Day Cream" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="firming-day-cream" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -816,7 +817,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€38</span>
             <div class="prod-actions">
-              <a href="product.html?p=ceramide-night-cream" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=ceramide-night-cream" class="btn-view" aria-label="Voir Ceramide Night Cream" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="ceramide-night-cream" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -832,7 +833,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€30</span>
             <div class="prod-actions">
-              <a href="product.html?p=smoothing-eye-cream" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=smoothing-eye-cream" class="btn-view" aria-label="Voir Smoothing Eye Cream" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="smoothing-eye-cream" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -848,7 +849,7 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
           <div class="prod-row">
             <span class="prod-price">€28</span>
             <div class="prod-actions">
-              <a href="product.html?p=spf50-stick" class="btn-view" onclick="event.stopPropagation()">Voir le produit</a>
+              <a href="product.html?p=spf50-stick" class="btn-view" aria-label="Voir SPF 50 Sunscreen Stick" onclick="event.stopPropagation()">Voir le produit</a>
               <button class="btn-add" data-product="spf50-stick" onclick="event.stopPropagation()">Ajouter +</button>
             </div>
           </div>
@@ -869,10 +870,10 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
     <div class="bundle-grid">
 
       <!-- Forever Routine -->
-      <div class="bundle-card" role="link" tabindex="0" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=forever-routine'" onkeydown="if(event.key==='Enter')this.click()">
+      <div class="bundle-card" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=forever-routine'">
         <div class="bundle-img" style="background-color:#DCEAF1;background-image:url('../project/assets/products-new/bundle-forever-mallorca-centered.jpg');background-image:image-set(url('../project/assets/products-new/bundle-forever-mallorca-centered.webp') type('image/webp'),url('../project/assets/products-new/bundle-forever-mallorca-centered.jpg') type('image/jpeg'))"></div>
         <div class="bundle-meta">
-          <div class="bundle-name">The Forever Routine</div>
+          <a class="bundle-name" href="bundle-contents.html?b=forever-routine" onclick="event.stopPropagation()">The Forever Routine</a>
           <div class="bundle-tag">5 produits · Rituel du matin</div>
           <div class="bundle-produits">
             <ul>
@@ -891,10 +892,10 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
       </div>
 
       <!-- Beauty Sleep Ritual -->
-      <div class="bundle-card" role="link" tabindex="0" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=beauty-sleep-ritual'" onkeydown="if(event.key==='Enter')this.click()">
+      <div class="bundle-card" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=beauty-sleep-ritual'">
         <div id="bundle-img-beauty-sleep" class="bundle-img" style="background-color:#1A2030;background-image:url('../project/assets/products-new/bundle-beauty-sleep-mallorca.jpg');background-image:image-set(url('../project/assets/products-new/bundle-beauty-sleep-mallorca.webp') type('image/webp'),url('../project/assets/products-new/bundle-beauty-sleep-mallorca.jpg') type('image/jpeg'));background-position:center 80%"></div>
         <div class="bundle-meta">
-          <div class="bundle-name">The Beauty Sleep Ritual</div>
+          <a class="bundle-name" href="bundle-contents.html?b=beauty-sleep-ritual" onclick="event.stopPropagation()">The Beauty Sleep Ritual</a>
           <div class="bundle-tag">5 produits · Rituel du soir</div>
           <div class="bundle-produits">
             <ul>
@@ -913,10 +914,10 @@ html body footer.foot-wrap{margin-top:0 !important}html body footer.foot-wrap .n
       </div>
 
       <!-- Full Ritual - full width -->
-      <div class="bundle-card bundle-card--wide" role="link" tabindex="0" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=full-ritual'" onkeydown="if(event.key==='Enter')this.click()">
+      <div class="bundle-card bundle-card--wide" style="cursor:pointer" onclick="window.location.href='bundle-contents.html?b=full-ritual'">
         <div id="bundle-img-full-ritual" class="bundle-img" style="background-color:#EAD6B7;background-image:url('../project/assets/products-new/bundle-full-ritual-mallorca.jpg');background-image:image-set(url('../project/assets/products-new/bundle-full-ritual-mallorca.webp') type('image/webp'),url('../project/assets/products-new/bundle-full-ritual-mallorca.jpg') type('image/jpeg'))"></div>
         <div class="bundle-meta">
-          <div class="bundle-name">The Full Ritual</div>
+          <a class="bundle-name" href="bundle-contents.html?b=full-ritual" onclick="event.stopPropagation()">The Full Ritual</a>
           <div class="bundle-tag">9 produits · Le rituel complet</div>
           <div class="bundle-produits">
             <ul>
