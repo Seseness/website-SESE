@@ -8,6 +8,9 @@
   const SHOW_DELAY_MS = 2500;
 
   const path   = window.location.pathname;
+  // Do not interrupt customers while reviewing their cart or checking out.
+  // Leave the footer newsletter link available; do not mark the popup as seen.
+  if (/(?:^|\/)(?:cart|checkouts?)(?:\.html)?(?:\/|$)/i.test(path)) return;
   const locale = path.startsWith('/nl/') ? 'nl' : path.startsWith('/fr/') ? 'fr' : 'en';
 
   const COPY = {
