@@ -137,7 +137,7 @@ export function renderProductView_en(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="thumbs" id="thumbs">${thumbsHtml}</div>
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
-        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
+        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" fetchpriority="high" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
         
       </div>
     </div>
@@ -407,7 +407,7 @@ export function renderProductView_nl(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="thumbs" id="thumbs">${thumbsHtml}</div>
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
-        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
+        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" fetchpriority="high" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
         
       </div>
     </div>
@@ -677,7 +677,7 @@ export function renderProductView_fr(PRODUCTS, key, lang, baseUrl = 'https://www
       <div class="thumbs" id="thumbs">${thumbsHtml}</div>
       <div class="main-img${p.imgs[0].photo?' is-photo':''}" id="main-img-wrap" style="background-color:${p.imgs[0].bg}">
         <div class="corner-r"><div>${p.size}</div></div>
-        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
+        <picture><source srcset="${p.imgs[0].src.replace(/\.(png|jpg)$/,'.webp')}" type="image/webp"><img id="main-img" fetchpriority="high" src="${p.imgs[0].src}" alt="SESE ${p.name}" /></picture>
         
       </div>
     </div>
