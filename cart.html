@@ -490,6 +490,7 @@ function renderCart() {
 
   const totalBundleQty = bundles.reduce((s, b) => s + b.qty, 0);
   const totalItems = SESECart.count() + totalBundleQty;
+  SESECart.updateBadge();
 
   if (!totalItems) {
     wrap.innerHTML = `
